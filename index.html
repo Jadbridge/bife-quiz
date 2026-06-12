@@ -1,0 +1,1992 @@
+<!DOCTYPE html>
+<!Copyright Jad Delokk 2022>
+<html>
+  <head>
+    <title>Bridge is for Everyone</title>
+    <link rel="icon" type="image/x-icon" href="Jad.svg">
+
+    <meta id="viewport-meta" name="viewport" content="width=device-width, initial-scale=1">
+
+    <style>
+      .ans {
+        background-color: white;
+        border: 2px solid dimGrey;
+        color: black;
+        text-align: center;
+        font-size: 20px;
+        height: 50px;
+        width: 9%;
+        border-radius: 4px;
+        cursor: pointer;
+        padding: 0;
+      }
+      .butt {
+        background-color: white;
+        border: 2px solid dimGrey;
+        color: black;
+        text-align: center;
+        font-size: 20px;
+        height: 50px;
+        width: 150px;
+        border-radius: 4px;
+        cursor: pointer;
+        padding: 0;
+      }
+      .dummy {
+        background-color: darkslateblue;
+        border: 2px solid dimGrey;
+        color: white;
+        text-align: center;
+        font-size: 16px;
+        height: 30px;
+        width: 120px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      p.limit540 {
+        max-width: 540px;
+      }
+      .content {
+        max-width: 550px;
+        margin: auto;
+        background-color:lightsteelblue;
+      }
+      .history {
+        padding:3px;
+        width:94%;
+        font-family:Arial, Helvetica, sans-serif;
+        background-color:palegreen;
+        display: none;
+        border: 1px solid dimGrey;
+        text-align: left;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        color: black;
+      }
+      .open {
+        padding:3px;
+        width:5%;
+        font-family:Arial, Helvetica, sans-serif;
+        background-color:palegreen;
+        display: none;
+        border: 1px solid dimGrey;
+        text-align: center;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 10px;
+        color: black;
+      }
+      .video {
+        background-color: white;
+        border: 1px solid black;
+        border-radius: 0px;
+        color: black;
+        text-align: center;
+        text-decoration: none;
+        font-size: 16px;
+        padding: 5px 5px;
+        width: 70px;
+        cursor: pointer;
+      }
+
+
+    </style>
+
+  </head>
+  <body id="theBody" class="content">
+    <h1 style="font-family:Arial, Helvetica, sans-serif; text-align: center;">Bridge is for Everyone<br><span style="font-size:Smaller">Exercises: Bidding towards Game</span></h1>
+    <p style="font-family:Arial, Helvetica, sans-serif; text-align: center;">These Bridge exercises are based on the YouTube channel <a style="white-space: nowrap" href="https://www.youtube.com/channel/UCPEbgzGypQfzm3q46wudePg" target="_blank">Bridge is for Everyone</a> by Jad Delokk.</p>
+    <!Hand>
+    <div>
+      <svg width="100%" height="140" id="hand">
+      </svg>
+    </div>
+    <br>
+    <!Score Bar>
+    <div>
+      <svg width="100%" height="30px" style="display:block; margin:auto">
+        <text id="level" x="0%" y="25" font-size="20px" fill="black" font-family="Arial, Helvetica, sans-serif" font-weight="bold">Level 1</text>
+        <rect id="q100" x="18%" width="6%" height="100%" style="fill:lightsteelblue" />
+        <rect id="q101" x="24%" width="6%" height="100%" style="fill:lightsteelblue" />
+        <rect id="q102" x="30%" width="6%" height="100%" style="fill:lightsteelblue" />
+        <rect id="q103" x="36%" width="6%" height="100%" style="fill:lightsteelblue" />
+        <rect id="q104" x="42%" width="6%" height="100%" style="fill:lightsteelblue" />
+        <rect id="q105" x="48%" width="6%" height="100%" style="fill:lightsteelblue" />
+        <rect id="q106" x="54%" width="6%" height="100%" style="fill:lightsteelblue" />
+        <rect id="q107" x="60%" width="6%" height="100%" style="fill:lightsteelblue" />
+        <foreignObject x="66%" width="34%" height="100%" >
+          <button type=button id="deal" onclick="Deal()" class="dummy" disabled:true style="float: right">New Deal</button>
+        </foreignObject>
+      </svg>
+    </div>
+    <!bidPad>
+    <svg id="bidPad" height=200 style="display:none; margin:auto">
+      <text text-anchor="middle" x="95" y="122" font-family="Arial, Helvetica, sans-serif" font-size="35" fill="black">&#x2909;</text>
+      <text text-anchor="middle" x="95" y="94" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="black">N</text>
+      <g>
+        <rect id="northFrame" x="65" y="14" width="60" height="60" style="fill:cornsilk; stroke-width:3; stroke:grey" />
+        <text id="northBid" text-anchor="middle" x="95" y="50" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="black"></text>
+      </g>
+      <g>
+        <rect id="eastFrame" x="125" y="74" width="60" height="60" style="fill:cornsilk; stroke-width:3; stroke:grey" />
+        <text id="eastBid" text-anchor="middle" x="155" y="110" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="black"></text>
+      </g>
+      <g>
+        <rect id="southFrame" x="65" y="134" width="60" height="60" style="fill:cornsilk; stroke-width:3; stroke:grey" />
+        <text id="southBid" text-anchor="middle" x="95" y="170" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="black"></text>
+      </g>
+      <g>
+        <rect id="westFrame" x="5" y="74" width="60" height="60" style="fill:cornsilk; stroke-width:3; stroke:grey" />
+        <text id="westBid" text-anchor="middle" x="35" y="110" font-family="Arial, Helvetica, sans-serif" font-size="20" fill="black"></text>
+      </g>
+    </svg>
+
+    <!Question>
+    <div>
+      <button type=button id="nextLevel" onclick="NextLevel()" class="dummy" hidden style="float: right">Next Level</button>
+      <p id="question" style="font-family:Arial, Helvetica, sans-serif; font-size:3"></p>
+    </div>
+    <!Answer buttons>
+    <div>
+      <button type=button onclick="Answer(0)" id="a100" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(1)" id="a101" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(2)" id="a102" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(3)" id="a103" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(4)" id="a104" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(5)" id="a105" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(6)" id="a106" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(7)" id="a107" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(8)" id="a108" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(9)" id="a109" hidden=true class="ans"></button>
+    </div>
+    <br>
+    <div>
+      <button type=button onclick="Answer(10)" id="a110" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(11)" id="a111" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(12)" id="a112" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(13)" id="a113" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(14)" id="a114" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(15)" id="a115" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(16)" id="a116" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(17)" id="a117" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(18)" id="a118" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(19)" id="a119" hidden=true class="ans"></button>
+    </div>
+    <br>
+    <div>
+      <button type=button onclick="Answer(20)" id="a120" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(21)" id="a121" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(22)" id="a122" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(23)" id="a123" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(24)" id="a124" hidden=true class="ans"></button>
+      <button type=button onclick="Answer(25)" id="a125" hidden=true class="ans"></button>
+      <button type=button id="skip" onclick="Skip()" class="dummy" hidden style="float: right">Skip Level</button>
+    </div>
+    <hr style="height:2px; width:100%; text-align:left ;margin-left:0; color:gray; background-color:gray">
+    <h4 id="score" style="font-family:Arial, Helvetica, sans-serif;">Your Master Points:</h4>
+    <!Videos>
+    <div>
+      <!History>
+      <button type="button" onclick="Videos(7)" id="history107" class="history"></button><button type="button" onclick="Videos(7)" id="open107" class="open">&#x25BC;</button>
+      <span id="video7">
+        <a id="video70" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton70" class="video" style="display:none">#5 &#x25B6;</button></a>
+        <a id="video71" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton71" class="video" style="display:none">#6 &#x25B6;</button></a>
+        <a id="video72" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton72" class="video" style="display:none">#7 &#x25B6;</button></a>
+        <a id="video73" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton73" class="video" style="display:none">#8 &#x25B6;</button></a>
+      </span>
+      <button type="button" onclick="Videos(6)" id="history106" class="history"></button><button type="button" onclick="Videos(6)" id="open106" class="open">&#x25BC;</button>
+      <span id="video6">
+        <a id="video60" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton60" class="video" style="display:none">#5 &#x25B6;</button></a>
+        <a id="video61" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton61" class="video" style="display:none">#6 &#x25B6;</button></a>
+        <a id="video62" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton62" class="video" style="display:none">#7 &#x25B6;</button></a>
+        <a id="video63" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton63" class="video" style="display:none">#8 &#x25B6;</button></a>
+      </span>
+      <button type="button" onclick="Videos(5)" id="history105" class="history"></button><button type="button" onclick="Videos(5)" id="open105" class="open">&#x25BC;</button>
+      <span id="video5">
+        <a id="video50" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton50" class="video" style="display:none">#5 &#x25B6;</button></a>
+        <a id="video51" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton51" class="video" style="display:none">#6 &#x25B6;</button></a>
+        <a id="video52" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton52" class="video" style="display:none">#7 &#x25B6;</button></a>
+        <a id="video53" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton53" class="video" style="display:none">#8 &#x25B6;</button></a>
+      </span>
+      <button type="button" onclick="Videos(4)" id="history104" class="history"></button><button type="button" onclick="Videos(4)" id="open104" class="open">&#x25BC;</button>
+      <span id="video4">
+        <a id="video40" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton40" class="video" style="display:none">#5 &#x25B6;</button></a>
+        <a id="video41" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton41" class="video" style="display:none">#6 &#x25B6;</button></a>
+        <a id="video42" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton42" class="video" style="display:none">#7 &#x25B6;</button></a>
+        <a id="video43" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton43" class="video" style="display:none">#8 &#x25B6;</button></a>
+      </span>
+      <button type="button" onclick="Videos(3)" id="history103" class="history"></button><button type="button" onclick="Videos(3)" id="open103" class="open">&#x25BC;</button>
+      <span id="video3">
+        <a id="video30" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton30" class="video" style="display:none">#5 &#x25B6;</button></a>
+        <a id="video31" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton31" class="video" style="display:none">#6 &#x25B6;</button></a>
+        <a id="video32" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton32" class="video" style="display:none">#7 &#x25B6;</button></a>
+        <a id="video33" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton33" class="video" style="display:none">#8 &#x25B6;</button></a>
+      </span>
+      <button type="button" onclick="Videos(2)" id="history102" class="history"></button><button type="button" onclick="Videos(2)" id="open102" class="open">&#x25BC;</button>
+      <span id="video2">
+        <a id="video20" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton20" class="video" style="display:none">#5 &#x25B6;</button></a>
+        <a id="video21" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton21" class="video" style="display:none">#6 &#x25B6;</button></a>
+        <a id="video22" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton22" class="video" style="display:none">#7 &#x25B6;</button></a>
+        <a id="video23" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton23" class="video" style="display:none">#8 &#x25B6;</button></a>
+      </span>
+      <button type="button" onclick="Videos(1)" id="history101" class="history"></button><button type="button" onclick="Videos(1)" id="open101" class="open">&#x25BC;</button>
+      <span id="video1">
+        <a id="video10" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton10" class="video" style="display:none">#5 &#x25B6;</button></a>
+        <a id="video11" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton11" class="video" style="display:none">#6 &#x25B6;</button></a>
+        <a id="video12" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton12" class="video" style="display:none">#7 &#x25B6;</button></a>
+        <a id="video13" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton13" class="video" style="display:none">#8 &#x25B6;</button></a>
+      </span>
+      <button type="button" onclick="Videos(0)" id="history100" class="history"></button><button type="button" onclick="Videos(0)" id="open100" class="open">&#x25BC;</button>
+      <span id="video0">
+        <a id="video00" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton00" class="video" style="display:none">#1 &#x25B6;</button></a>
+        <a id="video01" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton01" class="video" style="display:none">#2 &#x25B6;</button></a>
+        <a id="video02" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton02" class="video" style="display:none">#3 &#x25B6;</button></a>
+        <a id="video03" href="http://bridgeisforeveryone.com" target="_blank" style="text-decoration:none"><button type=button id="videoButton03" class="video" style="display:none">#4 &#x25B6;</button></a>
+      </span>
+    </div>
+
+    <hr style="height:2px; width:100%; text-align:left; margin-left:0; color:gray; background-color:gray">
+
+    <footer>
+      <p style="font-family:Arial, Helvetica, sans-serif;">&copy Jad Delokk: 2022</p>
+      <p id="handID" style="font-family:Arial, Helvetica, sans-serif;">Hand ID: <a id="linkURL" href="http://bridgeisforeveryone.com">bridgeisforeveryone.com</a>&emsp;Video: <a href="https://youtu.be/mDwq3oXxb0k" target="_blank">How to use this App</a></p>
+    </footer>
+
+
+    <script>
+
+      // Get Cookie Score
+      scoreValue = 0;
+      checkCookie();
+      document.getElementById("score").innerHTML = "Your Master Points: " + (scoreValue/1000).toFixed(3);
+
+      // Set viewport
+      // Store the meta element
+      let viewport_meta = document.getElementById('viewport-meta');
+
+      // Define our viewport meta values
+      let viewports = {
+      	default: viewport_meta.getAttribute('content'),
+        landscape: 'width=600'
+      };
+
+      // Set body width
+      let kWidth = Math.min(550, innerWidth);
+      document.getElementById("theBody").style.maxWidth = kWidth;
+
+      // Change the viewport value based on screen.width
+      var viewport_set = function() {
+    		if ( screen.width > 600 ) {
+    			viewport_meta.setAttribute( 'content', viewports.landscape );
+        }
+    		else {
+    			viewport_meta.setAttribute( 'content', viewports.default );
+        }
+    	}
+      // Set the correct viewport value on page load
+      viewport_set();
+
+      // Set the correct viewport after device orientation change or resize
+      window.onresize = function() {
+      	viewport_set();
+      }
+      //document.location.reload();
+
+      // Get url handid
+      let urlHand = [];
+      let validURL = false;
+      let urlString = window.location.toString();
+      let url = new URL(window.location);
+      if (!url.searchParams.get("handid")) {
+        //document.getElementById("theURL").innerHTML = "No url handid";
+      }
+      else {
+        // Check the url handID
+        let urlHandID = url.searchParams.get("handid");
+        let urlHandSuit = "X";
+        let aCardID = "";
+
+        for (j = 0; j < urlHandID.length; j++) {
+          if ("SHDC".includes(urlHandID.slice(j,j+1))) {
+            urlHandSuit = urlHandID[j];
+          }
+          else {
+            aCardID = urlHandID[j] + urlHandSuit ;
+            urlHand.push(aCardID);
+          }
+        }
+        let urlBadHand = false;
+        if (urlHand.length != 13) {
+          urlBadHand = true;
+        }
+        else {
+          urlHand.sort();
+          for (let j = 1; j < 13; j++){
+            if (urlHand[j] == urlHand[j-1]) {
+              urlBadHand = true;
+            }
+          }
+          for (let j = 0; j < 13; j++){
+            if (!"AKQJT98765432".includes(urlHand[j].slice(0,1))) {
+              urlBadHand = true;
+            }
+          }
+        }
+        if (urlBadHand) {
+          url.searchParams.set('handid', "");
+        }
+        else {
+          validURL = true;
+          url.searchParams.set('handid', urlHandID);
+        }
+      }
+
+      let questionNum = 0;
+      let questions = [];
+      // !Questions - the question
+      questions.push("1.1 How many High Card Points (HCP) do you have?");
+      questions.push("1.2 How many Long Points (LP) do you have?");
+      questions.push("1.3 How many (total) Points do you have?");
+      questions.push("1.4 Is your hand balanced?");
+      questions.push("1.5 How many biddable suits do you have?");
+      questions.push("1.6 How many long suits do you have?");
+      questions.push("1.7 How many short suits do you have?");
+      questions.push("1.8 You dealt.  What is your first bid?");
+      questions.push("2.1 After 1C, Pass, what is your bid as responder?");
+      questions.push("2.2 After 1D, Pass, what is your bid as responder?");
+      questions.push("2.3 After 1H, Pass, what is your bid as responder?");
+      questions.push("2.4 After 1S, Pass, what is your bid as responder?");
+      questions.push("2.5 After 1NT, Pass, what is your bid as responder?");
+      questions.push("2.6 After 2C, Pass, what is your bid as responder?");
+      questions.push("2.7 After 2NT, Pass, what is your bid as responder?");
+      questions.push("2.8 After 3H, Pass, what is your bid as responder?");
+      questions.push("3.1 Your opponent (East) opens 1C, what is your bid?");
+      questions.push("3.2 Your opponent (East) opens 1D, what is your bid?");
+      questions.push("3.3 Your opponent (East) opens 1H, what is your bid?");
+      questions.push("3.4 Your opponent (East) opens 1S, what is your bid?");
+      questions.push("3.5 Your opponent (East) opens 1NT, what is your bid?");
+      questions.push("3.6 Your opponent (East) opens 2D, what is your bid?");
+      questions.push("3.7 Everyone else passes, what is your bid?");
+      questions.push("3.8 Your opponent (West) opens 1H, what is your bid?");
+
+      let answers = [];
+      // !Questions - possible answers
+      answers[0] = ["0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25+"];
+      answers[1] = ["0","1","2","3","4","5","6","7","8","9"];
+      answers[2] = ["0","1","2","3","4","5","6","7","8","9","10","11","12","13","14","15","16","17","18","19","20","21","22","23","24","25+"];
+      answers[3] = ["Yes","No"];
+      answers[4] = ["0","1","2","3"];
+      answers[5] = ["0","1","2"];
+      answers[6] = ["0","1","2","3"];
+      answers[7] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[8] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[9] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[10] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[11] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[12] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[13] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[14] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[15] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[16] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D","X"];
+      answers[17] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D","X"];
+      answers[18] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D","X"];
+      answers[19] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D","X"];
+      answers[20] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D","X"];
+      answers[21] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D","X"];
+      answers[22] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D"];
+      answers[23] = ["Pass","1C","1D","1H","1S","1NT","2C","2D","2H","2S","2NT","3C","3D","3H","3S","3NT","4C","4D","4H","4S","5C","5D","X"];
+
+      // !Questions - disabled answers: for question i, disbled[i] tells how many answers to disable, but Pass always enabled.
+      let disabled = [0,0,0,0,1,0,0,0,2,3,4,5,6,7,11,14,2,3,4,5,6,8,0,4];
+
+      // !Questions - Dealer
+      let dealer = [0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,2,2,2,2,2,2,4,4];
+
+      // !Questions - bidPad
+      let bids = [];
+      for (i = 0; i < 8; i++){
+        bids[0] = [];
+      }
+      bids[8] = ["1C","Pass","",""];
+      bids[9] = ["1D","Pass","",""];
+      bids[10] = ["1H","Pass","",""];
+      bids[11] = ["1S","Pass","",""];
+      bids[12] = ["1NT","Pass","",""];
+      bids[13] = ["2C","Pass","",""];
+      bids[14] = ["2NT","Pass","",""];
+      bids[15] = ["3H","Pass","",""];
+      bids[16] = ["","1C","",""];
+      bids[17] = ["","1D","",""];
+      bids[18] = ["","1H","",""];
+      bids[19] = ["","1S","",""];
+      bids[20] = ["","1NT","",""];
+      bids[21] = ["","2D","",""];
+      bids[22] = ["Pass","Pass","","Pass"];
+      bids[23] = ["Pass","Pass","","1H"];
+
+      // !Questions - Videos
+      let video = [];
+      video[0] = [2,0,0,0];
+      video[1] = [2,0,0,0];
+      video[2] = [2,0,0,0];
+      video[3] = [2,0,0,0];
+      video[4] = [2,0,0,0];
+      video[5] = [2,0,0,0];
+      video[6] = [2,0,0,0];
+      video[7] = [2,16,18,0];
+      video[8] = [6,11,0,0];
+      video[9] = [6,11,0,0];
+      video[10] = [3,14,0,0];
+      video[11] = [3,14,0,0];
+      video[12] = [8,9,12,0];
+      video[13] = [25,0,0,0];
+      video[14] = [24,0,0,0];
+      video[15] = [17,0,0,0];
+      video[16] = [26,27,29,30];
+      video[17] = [26,27,29,30];
+      video[18] = [26,27,29,30];
+      video[19] = [26,27,29,30];
+      video[20] = [30,0,0,0];
+      video[21] = [29,30,0,0];
+      video[22] = [0,0,0,0];
+      video[23] = [27,0,0,0];
+
+      let urlVideo = [];
+      for (let i = 0; i <=30; i++) {
+        urlVideo[i] = "";
+      }
+      urlVideo[2] = "https://youtu.be/z4ytVhtfUzs";
+      urlVideo[3] = "https://youtu.be/ptKNC5tV0NI";
+      urlVideo[6] = "https://youtu.be/CMQcZZIYGAw"
+      urlVideo[8] = "https://youtu.be/QNSkUZEqzc8"
+      urlVideo[9] = "https://youtu.be/ujCpF9AG3j8"
+      urlVideo[11] = "https://youtu.be/6RpR-O_ETUg"
+      urlVideo[12] = "https://youtu.be/G3lDGzpBi1Y"
+      urlVideo[14] = "https://youtu.be/ZACzBBR83lc"
+      urlVideo[16] = "https://youtu.be/xnd-CxNr3WU"
+      urlVideo[17] = "https://youtu.be/G5T7RjPXsz8"
+      urlVideo[18] = "https://youtu.be/SxnM9HyDseg"
+      urlVideo[24] = "https://youtu.be/h-3gcswjPkc"
+      urlVideo[25] = "https://youtu.be/RF8APjk_SR0"
+      urlVideo[26] = "https://youtu.be/sXKHeEE-BgA"
+      urlVideo[27] = "https://youtu.be/txCBUUIALAM"
+      urlVideo[29] = "https://youtu.be/cDrEmMaLuwU"
+      urlVideo[30] = "https://youtu.be/wN6hLys6wDo"
+
+      let answer = 99;
+      let myHand = [];
+      let hcp = 0;
+      let lp = 0;
+      let dp = 0;
+      let balanced = true;
+      let unbalanced = false;
+      let biddable = 0;
+      let longSuits = 0;
+      let shortSuits = 0;
+      let maxLength = 0;
+      let jSuit = -1;
+      let points = 0;
+      let topThree = [0, 0, 0, 0];
+      let topTwo = [0, 0, 0, 0];
+      let suitLength = [0, 0, 0, 0];
+      let suitPoints = [0, 0, 0, 0];
+      let qt = [0, 0, 0, 0];
+      let videoFlag = [false, false, false, false, false, false, false, false];
+
+      // Deal validURL or random hand
+      Deal();
+
+
+      function Deal() {
+
+        // Hide Next Level button
+        document.getElementById("nextLevel").hidden = true;
+        // Restart at level 1
+        //document.getElementById("level").style.backgroundColor = "lightpink";
+        document.getElementById("level").innerHTML = "Level 1";
+        // Reset score bar and history
+        for (let j = 0; j < 8; j++){
+          document.getElementById("q" + (100 + j)).style.fill = "lightsteelblue";
+          document.getElementById("history" + (100 + j)).style.display = "none";
+          // video line - links don't show
+          for (let i = 0; i < 4; i++){
+            document.getElementById("videoButton" + j + i).style.display = "none";
+          }
+          document.getElementById("open" + (100 + j)).style.display = "none";
+        }
+        // Reset question font size
+        document.getElementById("question").style.fontSize = "medium";
+
+        // Reveal skip button
+        document.getElementById("skip").hidden = false;
+
+        // Reset the quiz to question zero for the new deal
+        questionNum = 0;
+
+        // Create a standard ordered deck
+        let deck = [
+          {"cardID": "AS", "suit": "S", "name": "Ace", "pip": "A", "hcp": 4, "rank": 13},
+          {"cardID": "KS", "suit": "S", "name": "King", "pip": "K", "hcp": 3, "rank": 12},
+          {"cardID": "QS", "suit": "S", "name": "Queen", "pip": "Q", "hcp": 2, "rank": 11},
+          {"cardID": "JS", "suit": "S", "name": "Jack", "pip": "J", "hcp": 1, "rank": 10},
+          {"cardID": "TS", "suit": "S", "name": "10", "pip": "10", "hcp": 0, "rank": 9},
+          {"cardID": "9S", "suit": "S", "name": "9", "pip": "9", "hcp": 0, "rank": 8},
+          {"cardID": "8S", "suit": "S", "name": "8", "pip": "8", "hcp": 0, "rank": 7},
+          {"cardID": "7S", "suit": "S", "name": "7", "pip": "7", "hcp": 0, "rank": 6},
+          {"cardID": "6S", "suit": "S", "name": "6", "pip": "6", "hcp": 0, "rank": 5},
+          {"cardID": "5S", "suit": "S", "name": "5", "pip": "5", "hcp": 0, "rank": 4},
+          {"cardID": "4S", "suit": "S", "name": "4", "pip": "4", "hcp": 0, "rank": 3},
+          {"cardID": "3S", "suit": "S", "name": "3", "pip": "3", "hcp": 0, "rank": 2},
+          {"cardID": "2S", "suit": "S", "name": "2", "pip": "2", "hcp": 0, "rank": 1},
+          {"cardID": "AH", "suit": "H", "name": "Ace", "pip": "A", "hcp": 4, "rank": 13},
+          {"cardID": "KH", "suit": "H", "name": "King", "pip": "K", "hcp": 3, "rank": 12},
+          {"cardID": "QH", "suit": "H", "name": "Queen", "pip": "Q", "hcp": 2, "rank": 11},
+          {"cardID": "JH", "suit": "H", "name": "Jack", "pip": "J", "hcp": 1, "rank": 10},
+          {"cardID": "TH", "suit": "H", "name": "10", "pip": "10", "hcp": 0, "rank": 9},
+          {"cardID": "9H", "suit": "H", "name": "9", "pip": "9", "hcp": 0, "rank": 8},
+          {"cardID": "8H", "suit": "H", "name": "8", "pip": "8", "hcp": 0, "rank": 7},
+          {"cardID": "7H", "suit": "H", "name": "7", "pip": "7", "hcp": 0, "rank": 6},
+          {"cardID": "6H", "suit": "H", "name": "6", "pip": "6", "hcp": 0, "rank": 5},
+          {"cardID": "5H", "suit": "H", "name": "5", "pip": "5", "hcp": 0, "rank": 4},
+          {"cardID": "4H", "suit": "H", "name": "4", "pip": "4", "hcp": 0, "rank": 3},
+          {"cardID": "3H", "suit": "H", "name": "3", "pip": "3", "hcp": 0, "rank": 2},
+          {"cardID": "2H", "suit": "H", "name": "2", "pip": "2", "hcp": 0, "rank": 1},
+          {"cardID": "AC", "suit": "C", "name": "Ace", "pip": "A", "hcp": 4, "rank": 13},
+          {"cardID": "KC", "suit": "C", "name": "King", "pip": "K", "hcp": 3, "rank": 12},
+          {"cardID": "QC", "suit": "C", "name": "Queen", "pip": "Q", "hcp": 2, "rank": 11},
+          {"cardID": "JC", "suit": "C", "name": "Jack", "pip": "J", "hcp": 1, "rank": 10},
+          {"cardID": "TC", "suit": "C", "name": "10", "pip": "10", "hcp": 0, "rank": 9},
+          {"cardID": "9C", "suit": "C", "name": "9", "pip": "9", "hcp": 0, "rank": 8},
+          {"cardID": "8C", "suit": "C", "name": "8", "pip": "8", "hcp": 0, "rank": 7},
+          {"cardID": "7C", "suit": "C", "name": "7", "pip": "7", "hcp": 0, "rank": 6},
+          {"cardID": "6C", "suit": "C", "name": "6", "pip": "6", "hcp": 0, "rank": 5},
+          {"cardID": "5C", "suit": "C", "name": "5", "pip": "5", "hcp": 0, "rank": 4},
+          {"cardID": "4C", "suit": "C", "name": "4", "pip": "4", "hcp": 0, "rank": 3},
+          {"cardID": "3C", "suit": "C", "name": "3", "pip": "3", "hcp": 0, "rank": 2},
+          {"cardID": "2C", "suit": "C", "name": "2", "pip": "2", "hcp": 0, "rank": 1},
+          {"cardID": "AD", "suit": "D", "name": "Ace", "pip": "A", "hcp": 4, "rank": 13},
+          {"cardID": "KD", "suit": "D", "name": "King", "pip": "K", "hcp": 3, "rank": 12},
+          {"cardID": "QD", "suit": "D", "name": "Queen", "pip": "Q", "hcp": 2, "rank": 11},
+          {"cardID": "JD", "suit": "D", "name": "Jack", "pip": "J", "hcp": 1, "rank": 10},
+          {"cardID": "TD", "suit": "D", "name": "10", "pip": "10", "hcp": 0, "rank": 9},
+          {"cardID": "9D", "suit": "D", "name": "9", "pip": "9", "hcp": 0, "rank": 8},
+          {"cardID": "8D", "suit": "D", "name": "8", "pip": "8", "hcp": 0, "rank": 7},
+          {"cardID": "7D", "suit": "D", "name": "7", "pip": "7", "hcp": 0, "rank": 6},
+          {"cardID": "6D", "suit": "D", "name": "6", "pip": "6", "hcp": 0, "rank": 5},
+          {"cardID": "5D", "suit": "D", "name": "5", "pip": "5", "hcp": 0, "rank": 4},
+          {"cardID": "4D", "suit": "D", "name": "4", "pip": "4", "hcp": 0, "rank": 3},
+          {"cardID": "3D", "suit": "D", "name": "3", "pip": "3", "hcp": 0, "rank": 2},
+          {"cardID": "2D", "suit": "D", "name": "2", "pip": "2", "hcp": 0, "rank": 1}
+        ];
+
+        // Insert property "order" to make sorting hand easier
+        //Insert properties "color" and "icon" to make display easier
+        for (let i = 0; i <52 ; i++) {
+          deck[i].order = i;
+          switch (deck[i].suit) {
+            case "S":
+              deck[i].color = "black";
+              deck[i].icon = "\u2660";
+            break;
+            case "H":
+              deck[i].color = "red";
+              deck[i].icon = "\u2665";
+            break;
+            case "D":
+              deck[i].color = "red";
+              deck[i].icon = "\u2666";
+            break;
+            case "C":
+              deck[i].color = "black";
+              deck[i].icon = "\u2663";
+            break;
+          }
+          deck[i].adjust = 0;
+          switch (deck[i].rank) {
+            case 13:
+              deck[i].adjust = -1;
+            break;
+            case 12:
+              deck[i].adjust = -2;
+            break;
+            case 11:
+              deck[i].adjust = -3;
+            break;
+            case 10:
+              deck[i].adjust = 1;
+            break;
+            case 9:
+              deck[i].adjust = -9;
+            break;
+          }
+        }
+
+        myHand = [];
+
+        // Create validURL hand if there is one and reset flag
+        if (validURL) {
+          validURL = false;
+          // Get the hand cards from the deck
+          for (i = 0; i < 13; i++) {
+            for (j = 0; j < 52; j++) {
+              if (urlHand[i] == deck[j].cardID) {
+                myHand.push(deck[j]);
+              }
+            }
+          }
+        }
+        else {
+          // Shuffle Deck
+          for (let i = 51; i > 0; i--) {
+            let j = Math.floor(Math.random() * (i+1));
+            if (j != i) {
+              let k = deck[i];
+              deck[i] = deck[j];
+              deck[j] = k;
+            }
+          }
+
+          // Take first 13 cards as the hand
+          for (let i = 0; i < 13; i ++) {
+            myHand.push(deck[i]);
+          }
+        }
+
+        // Sort the hand by suit and rank using order property
+        myHand.sort((a, b) => (a.order > b.order) ? 1 : -1);
+
+        // Make the image display for the hand
+        let k = Math.floor(kWidth/14);
+        let aCard = "";
+        for (let i = 0; i < 13; i++) {
+          aCard = aCard + '<rect x="' + i*k + '" y="20" rx="10" ry="10" width="' + k*2 +'" height="120" style="fill:white;stroke:grey;stroke-width:2;opacity:1"/>';
+          aCard = aCard + '<text x="' + (i*k+7+myHand[i].adjust) + '" y="50" fill="black" font-family="Arial, Helvetica, sans-serif" font-size="xx-large">' + myHand[i].pip + '</text>';
+          aCard = aCard + '<text x="' + (i*k+4) + '" y="75" fill="' + myHand[i].color + '" font-size="xx-large" style="" >' + myHand[i].icon + '</text>';
+        }
+        // Display the hand
+        document.getElementById("hand").innerHTML = aCard;
+
+        // Make the hand ID
+        let handID = "";
+        let thisSuit = "X";
+        for (let i = 0; i < 13; i++) {
+          if (myHand[i].suit != thisSuit) {
+            thisSuit = myHand[i].suit;
+            handID = handID + thisSuit;
+          }
+          handID = handID + myHand[i].cardID.slice(0,1);
+        }
+        url.searchParams.set('handid', handID);
+        document.getElementById("linkURL").innerHTML = handID;
+        document.getElementById("linkURL").href = url;
+
+        // Reset hand stats
+        hcp = 0;
+        lp = 0;
+        dp = 0;
+        balanced = true;
+        unbalanced = false;
+        biddable = 0;
+        longSuits = 0;
+        shortSuits = 0;
+        maxLength = 0;
+        jSuit = -1;
+        points = 0;
+        topThree = [0, 0, 0, 0];
+        topTwo = [0, 0, 0, 0];
+        suitPoints = [0, 0, 0, 0];
+        topOne = [0, 0, 0, 0];
+        topFour = [0, 0, 0, 0];
+        qt = [0, 0, 0, 0];
+
+        // Calculate hand stats
+        suitLength = [0, 0, 0, 0];
+        let doubletons = 0;
+        let suitNum = -1;
+        for (i = 0; i < 13; i++) {
+          suitNum = "SHDC".indexOf(myHand[i].suit);
+          hcp += myHand[i].hcp;
+          suitPoints[suitNum] += myHand[i].hcp;
+          suitLength[suitNum] ++;
+          if (myHand[i].hcp > 0) {
+            topFour[suitNum] ++;
+          }
+          if (myHand[i].hcp > 1) {
+            topThree[suitNum] ++;
+          }
+          if (myHand[i].hcp > 2) {
+            topTwo[suitNum] ++;
+          }
+          if (myHand[i].hcp > 3) {
+            topOne[suitNum] ++;
+          }
+        }
+        for (let i = 0; i <4; i++){
+          if (suitLength[i] > 4){
+            lp = lp + suitLength[i] - 4;
+            longSuits ++;
+          }
+          if (suitLength[i] >= 4){
+            biddable ++;
+          }
+          if (suitLength[i] < 3){
+            shortSuits ++;
+          }
+          if (suitLength[i] < 2){
+            unbalanced = true;
+            balanced = false;
+          }
+          else if (suitLength[i] == 2){
+            doubletons ++;
+          }
+          if (suitLength[i] > maxLength){
+            maxLength = suitLength[i];
+          }
+        }
+        if (doubletons > 1){
+          balanced = false;
+        }
+        if (maxLength == 4){
+          for (let i = 3; i >=0; i--){
+            if (jSuit == -1 && suitLength[i] == maxLength){
+              jSuit = i;
+            }
+          }
+        }
+        else{
+          for (let i = 0; i < 4; i++){
+            if (jSuit == -1 && suitLength[i] == maxLength){
+              jSuit = i;
+            }
+          }
+        }
+        points = hcp + lp;
+
+        // Calculate QT
+        for (i = 0; i < 4; i++) {
+          if (topOne[i] == 1) {
+            if (topTwo[i] == 2) {
+              if (topThree[i] == 3) { // AKQ
+                qt[i] = qt[i] + 3;
+              }
+              else {
+                if (topFour[i] == 3) {
+                  qt[i] = qt[i] + 2.5;      // AKJ
+                }
+                else {
+                  qt[i] = qt[i] + 2;        // AK
+                }
+              }
+            }
+            else if (topThree[i] == 2) {
+              if (topFour[i] == 3) { // AQJ
+                qt[i] = qt[i] + 2.5;
+              }
+              else {                // AQ
+                qt[i] = qt[i] + 1.5;
+              }
+            }
+            else {
+              qt[i] = qt[i] + 1;
+            }
+          }
+          else if (topTwo[i] == 1) {
+            if (topFour[i] == 3) {       // KQJ
+              qt[i] = qt[i] + 2;
+            }
+            else if (topThree[i] == 2  && suitLength[i] > 2) {  // KQx
+              qt[i] = qt[i] + 1.5;
+            }
+            else if (suitLength[i] > 1) {
+              qt[i] = qt[i] + 0.5           // Kx
+            }
+          }
+        }
+
+        // Call Quiz for the next (first) question - questionNum = 0
+        Question(questionNum);
+
+      }
+
+      // Display the next question and multi choice answers
+      function Question(qNum) {
+        if (qNum < 8) {
+          document.getElementById("bidPad").style.display = "none";
+        }
+        else {
+          document.getElementById("bidPad").style.display = "block";
+          document.getElementById("northFrame").style.stroke = "grey";
+          document.getElementById("eastFrame").style.stroke = "grey";
+          document.getElementById("westFrame").style.stroke = "grey";
+          let dealers = ["", "north", "east", "south", "west"];
+          let dealerFrame = dealers[dealer[qNum]] + "Frame";
+          document.getElementById(dealerFrame).style.stroke = "green";
+          document.getElementById("northBid").innerHTML = bids[qNum][0];
+          document.getElementById("eastBid").innerHTML = bids[qNum][1];
+          document.getElementById("westBid").innerHTML = bids[qNum][3];
+          document.getElementById("southFrame").style.stroke = "red";
+        }
+        document.getElementById("question").innerHTML = questions[qNum];
+        for (let i = 0; i < 26; i++){
+          j = 100 + i;
+          if (i < answers[qNum].length){
+            document.getElementById("a" + j).style.backgroundColor = "white";
+            document.getElementById("a" + j).hidden = false;
+            document.getElementById("a" + j).innerHTML = answers[qNum][i];
+            if (i < disabled[qNum] && answers[qNum][i] != "Pass"){
+              document.getElementById("a" + j).disabled = true;
+              document.getElementById("a" + j).style.backgroundColor = "grey";
+          }
+            else{
+              document.getElementById("a" + j).disabled = false;
+            }
+          }
+          else{
+            document.getElementById("a" + j).innerHTML = "";
+            document.getElementById("a" + j).hidden = true;
+          }
+        }
+        // !Questions - answer calculation
+        // Calculate correct answers to the question
+        answer = -1;
+        if (qNum == 0) { // HCP
+          answer = hcp;
+          if (answer > 25) {
+            answer = 25;
+          }
+        }
+
+        else if (qNum == 1) { // Long Points
+          answer = lp;
+        }
+
+        else if (qNum == 2) { // Total Points
+          answer = hcp + lp;
+          if (answer  > 25) {
+            answer = 25;
+          }
+        }
+
+        else if (qNum == 3) { // Balanced?
+          answer = 1;
+          if (balanced) {
+            answer = 0;
+          }
+        }
+
+        else if (qNum == 4) { // biddable suits
+          answer = biddable;
+        }
+
+        else if (qNum == 5) { // Long suits
+          answer = longSuits;
+        }
+
+        else if (qNum == 6) { // Short suits
+          answer = shortSuits;
+        }
+
+        else if (qNum == 7) { // Opening bid
+          // NT bids
+          if (balanced & hcp >=15){
+            if (hcp >= 15 && hcp<=17){
+              answer = 5;
+            }
+            else if (hcp >= 20 && hcp<=21){
+              answer = 10;
+            }
+            else if (hcp >= 25 && hcp<=26){
+              answer = 15;
+            }
+          }
+          // 2C bid
+          if (answer == -1 && points >= 22){
+            answer = 6;
+          }
+          // Pre-empts
+          if (points < 13 && maxLength >= 6){
+            for (let j = maxLength; j >= 6; j--){
+              for (let k = 0; k < 4; k++){
+               if (answer == -1 && suitLength[k] == j && topThree[k] >= 2){
+                 answer = 5 * (j - 4) - 1 - k;
+               }
+               else if (answer == -1 && suitLength[k] == j + 1 && topThree[k] == 1){
+                 answer = 5 * (j - 4) - 1 - k;
+               }
+             }
+           }
+           // Cancel 2C pre-empts
+           if (answer == 6){
+             answer = -1;
+           }
+           // Adjust pre-empts over 4S (for game and for correct answer button)
+           while (answer > 22) {
+             answer -= 5;
+           }
+          }
+          if (answer == -1) {
+            if (points < 13) {
+              answer = 0;
+            }
+            else if (maxLength > 4) {
+              answer = 4 - jSuit;
+              // Adjust for 2 long suits and <17 points
+              if (points < 17) {
+                for (let i = jSuit - 1; i >=0; i--) {
+                  if (suitLength[i] > 4) {
+                    answer = 4 - i;
+                  }
+                }
+              }
+            }
+            else if (suitLength[2] == 4) {
+              answer = 2;
+            }
+            else{
+              answer = 1;
+            }
+          }
+        }
+
+        else if (qNum == 8) { // 1C Opened by Partner
+          answer = 0;
+          if (points >= 6) {
+            let max3 = Math.max(suitLength[0], suitLength[1], suitLength[2]);
+            if (max3 < 4) {  // No biddable new suit
+              if (suitLength[3] > 4) {  // Raise Clubs
+                // Don't revale against partner's short suit - this is your suit.
+                if (points <= 9) {
+                  answer = 6;
+                }
+                else if (points <= 11) {
+                  answer = 11;
+                }
+                else if (points <= 15) {
+                  answer = 16;
+                }
+                else {
+                  answer = 20;
+                }
+              }
+              else {  // Bid NT
+                if (points <= 9) {
+                  answer = 5;
+                }
+                else if (points <= 11) { // 2NT
+                  answer = 10;
+                }
+                else {
+                  answer = 15; // 3NT
+                }
+              }
+            }
+            else {  // Biddable new suit
+              if (max3 == 4) {  // No long suit
+                if (suitLength[2] == 4) {
+                  answer = 2;
+                }
+                else if (suitLength[1] == 4){
+                  answer = 3;
+                }
+                else {
+                  answer = 4;
+                }
+              }
+              else {  // long suit - should bid 2 with 5+ suit and 19+ points
+                if (points >= 19) {
+                  if (suitLength[0] == max3) {
+                    answer = 9;
+                  }
+                  else if (suitLength[1] == max3){
+                    answer = 8;
+                  }
+                  else {
+                    answer = 7;
+                  }
+                }
+                else {
+                  if (suitLength[0] == max3) {
+                    answer = 4;
+                  }
+                  else if (suitLength[1] == max3){
+                    answer = 3;
+                  }
+                  else {
+                    answer = 2;
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        else if (qNum == 9) { // 1D Opened by Partner
+          answer = 0;
+          dp = 0
+          for (let i = 0; i < 4; i++) {
+            if (i != 2 && suitLength[i] < 3) {
+              dp = dp + 5 - (2*suitLength[i]);
+            }
+          }
+          if (points <= 5) { // Pass default
+            answer = 0;
+          }
+          else if (points <= 9) {  // 1NT default
+            answer = 5;
+          }
+          else if (points <= 11) { // 2NT default
+            answer = 10;
+          }
+          else {
+            answer = 15; // 3NT default
+          }
+          let max2 = Math.max(suitLength[0], suitLength[1]);
+          if (max2 < 4) {  // No biddable H or S
+            if (suitLength[2] >= 4) {  // Raise diamonds
+              if ((hcp + dp) <= 5) {
+                answer = 0;
+              }
+              else if ((hcp + dp) <= 9) {
+                answer = 7;
+              }
+              else if ((hcp + dp) <= 11) {
+                answer = 12;
+              }
+              else if ((hcp + dp) <= 15) {
+                answer = 17;
+              }
+              else {
+                answer = 21;
+              }
+            }
+            else if (points >= 10 && suitLength[3] >= 4) {  // Bid 2 Clubs
+              answer = 6;
+            }
+          }
+          else if (points >= 6) {  // Bid a major suit
+            if (max2 == 4) {
+              if (suitLength[1] == 4) {
+                answer = 3;
+              }
+              else {
+                answer = 4;
+              }
+            }
+            else if (suitLength [0] == max2) {
+              answer = 4;
+              if (points >= 19) {
+                answer = 9;
+              }
+            }
+            else {
+              answer = 3;
+              if (points >= 19) {
+                answer = 8;
+              }
+            }
+          }
+        }
+
+        else if (qNum == 10) {  // 1H Opened by Partner
+          if (suitLength[1] >= 3) {  // Suit fit - Raise Hearts
+            dp = 0
+            for (let i = 0; i < 4; i++) {
+              if (i != 1 && suitLength[i] < 3) {
+                dp = dp + 5 - (2*suitLength[i]);
+              }
+            }
+            if (hcp + dp <6) {
+              answer = 0;
+            }
+            else if (hcp + dp <= 9) {
+              answer = 8;
+            }
+            else if (hcp + dp <= 11) {
+              answer = 13;
+            }
+            else {
+              answer = 18;
+            }
+          }
+          else {  // No suit fit
+            if (points < 6) {  // Pass
+              answer = 0;
+            }
+            else if (suitLength[0] >= 4) { // Bid 1S or 2S
+              answer = 4;
+              if (points >= 19 && suitLength[0] >= 5) {
+                answer = 9;  // Bid 2S
+              }
+            }
+            else if (points < 10) {
+              answer = 5;  // Bid 1NT
+            }
+            else if (maxLength == 4) {
+              if (suitLength[3] == 4) {
+                answer = 6;
+              }
+              else {
+                answer = 7;
+              }
+            }
+            else if (suitLength[3] > suitLength[2]) {
+              answer = 6;
+            }
+            else {
+              answer = 7;
+            }
+          }
+        }
+
+        else if (qNum == 11) {  // 1S Opened by Partner
+          let max3 = Math.max(suitLength[1], suitLength[2], suitLength[3]);
+          if (suitLength[0] >= 3) {  // Suit fit - Raise Spades
+            dp = 0
+            for (let i = 0; i < 4; i++) {
+              if (i != 0 && suitLength[i] < 3) {
+                dp = dp + 5 - (2*suitLength[i]);
+              }
+            }
+            if (hcp + dp < 6) {
+              answer = 0;
+            }
+            else if (hcp + dp <= 9) {
+              answer = 9;
+            }
+            else if (hcp + dp <= 11) {
+              answer = 14;
+            }
+            else {
+              answer = 19;
+            }
+          }
+          else {  // No suit fit
+            if (points < 6) {  // Pass
+              answer = 0;
+            }
+            else if (points < 10) {
+              answer = 5;  // Bid 1NT
+            }
+            else if (max3 == 4) {  // Only 4 card suits
+              if (suitLength[3] == 4) {
+                answer = 6;  // Bid 2C
+              }
+              else if (suitLength[2] == 4){
+                answer = 7;  // Bid 2D
+              }
+              else {
+                answer = 8;  // Bid 2h (should never happen her)
+              }
+            }
+            else if (suitLength[1] == max3) {
+              answer = 8;  // Bid 2H with 5+
+            }
+            else if (suitLength[2] == max3) {
+              answer = 7;  // Bid 2D
+            }
+            else {
+              answer = 6;  // Bid 2C
+            }
+          }
+        }
+
+        else if (qNum == 12) { // 1NT Opened by Partner
+          // Check for rescue bid
+          if (points < 8) {
+            answer = 0;
+            if (unbalanced && maxLength == 5) {
+              if (jSuit == 1) {
+                answer = 7;
+              }
+              if (jSuit == 0 && suitLength[1] == 5 && suitPoints[1] > suitPoints[0]) {
+                answer = 7;
+              }
+              else if (jSuit == 0) {
+                answer = 8;
+              }
+            }
+            if (maxLength > 5) {
+              let rescueSuit = -1;
+              for (let i = 0; i < 4; i++) {
+                if (suitLength[i] == maxLength) {
+                  if (rescueSuit == -1) {
+                    rescueSuit = i;
+                  }
+                  else if (rescueSuit == 0 && i == 1 && suitPoints[1] > suitPoints[0]) {
+                    rescueSuit = 1;
+                  }
+                  else if (rescueSuit == 2 && i == 3 && suitPoints[3] > suitPoints[2]) {
+                    rescueSuit = 3;
+                  }
+                }
+                if (rescueSuit > 1 && !unbalanced) {
+                  rescueSuit = -1;
+                }
+                if (rescueSuit != -1) {
+                  switch (rescueSuit) {
+                    case 0:
+                      // Transfer to Spades
+                      answer = 8;
+                    break;
+                    case 1:
+                      // Transfer to Hearts
+                      answer = 7;
+                    break;
+                    case 2:
+                      // Transfer to Diamonds
+                      answer = 11;
+                    break;
+                    case 3:
+                      // Transfer to Clubs
+                      answer = 9;
+                    break;
+                  }
+
+                }
+              }
+            }
+          }
+          else {
+            // No rescue
+            if (suitLength[0] == 4 || suitLength[1] == 4) {
+              // Stayman
+              answer = 6;
+            }
+            else if (suitLength[0] > 4 && suitLength[0] >= suitLength[1]) {
+              // Transfer to Spades
+              answer = 8;
+            }
+            else if (suitLength[1] > 4) {
+              // Transfer to Hearts
+              answer = 7;
+            }
+            else if (unbalanced && suitLength[2] >= 6 && (suitLength[2] >= suitLength[3] || suitPoints[2] >= suitPoints[3])) {
+              // Transfer to Diamonds
+              answer = 11;
+            }
+            else if (unbalanced && suitLength[3] >= 6 && (suitLength[3] >= suitLength[2] || suitPoints[3] >= suitPoints[2])) {
+              // Transfer to Clubs
+              answer = 9;
+            }
+            else {
+              if (points < 10) {
+                // 2NT
+                answer = 10;
+              } else {
+                // 3NT
+                answer = 15;
+              }
+            }
+          }
+        }
+
+        else if (qNum == 13) { // 2C Opened by Partner
+          answer = 7; // Default 2D response
+          if (points >= 8) {
+            if (balanced && maxLength == 4) {
+              answer = 10; // Unless we find a long strong suit, bid will be 2NT
+            }
+            if (maxLength >= 5) {
+              if (suitLength[0] >= 5 && suitLength[1] <= suitLength[0]) {
+                answer = 9;
+              }
+              else if (suitLength[1] >= 5) {
+                answer = 8;
+              }
+              else if (suitLength[2] >= 5 && suitLength[3] <= suitLength[2]) {
+                answer = 12;
+              }
+              else if (suitLength[3] >= 5) {
+                answer = 11;
+              }
+            }
+          }
+        }
+
+        else if (qNum == 14) { // 2NT Opened by Partner
+          // Check for rescue bid
+          if (points < 4) {
+            answer = 0;
+            if (unbalanced && maxLength == 5) {
+              if (jSuit == 1) {
+                answer = 12;
+              }
+              if (jSuit == 0 && suitLength[1] == 5 && suitPoints[1] > suitPoints[0]) {
+                answer = 12;
+              }
+              else if (jSuit == 0) {
+                answer = 13;
+              }
+            }
+            if (maxLength > 5) {
+              let rescueSuit = -1;
+              for (let i = 0; i < 4; i++) {
+                if (suitLength[i] == maxLength) {
+                  if (rescueSuit == -1) {
+                    rescueSuit = i;
+                  }
+                  else if (rescueSuit == 0 && i == 1 && suitPoints[1] > suitPoints[0]) {
+                    rescueSuit = 1;
+                  }
+                  else if (rescueSuit == 2 && i == 3 && suitPoints[3] > suitPoints[2]) {
+                    rescueSuit = 3;
+                  }
+                }
+                if (rescueSuit > 1 && !unbalanced) {
+                  rescueSuit = -1;
+                }
+                if (rescueSuit != -1) {
+                  switch (rescueSuit) {
+                    case 0:
+                      // Transfer to Spades
+                      answer = 13;
+                    break;
+                    case 1:
+                      // Transfer to Hearts
+                      answer = 12;
+                    break;
+                    case 2:
+                      // Transfer to Diamonds
+                      answer = 16;
+                    break;
+                    case 3:
+                      // Transfer to Clubs
+                      answer = 14;
+                    break;
+                  }
+
+                }
+              }
+            }
+          }
+          else {
+            // No rescue
+            if (suitLength[0] == 4 || suitLength[1] == 4) {
+              // Stayman
+              answer = 11;
+            }
+            else if (suitLength[0] > 4 && suitLength[0] >= suitLength[1]) {
+              // Transfer to Spades
+              answer = 13;
+            }
+            else if (suitLength[1] > 4) {
+              // Transfer to Hearts
+              answer = 12;
+            }
+            else if (unbalanced && suitLength[2] >= 6 && (suitLength[2] >= suitLength[3] || suitPoints[2] >= suitPoints[3]) && topTwo[2] < 2) {
+              // Transfer to Diamonds
+              answer = 16;
+            }
+            else if (unbalanced && suitLength[3] >= 6 && (suitLength[3] >= suitLength[2] || suitPoints[3] >= suitPoints[2]) && topTwo[3] < 2) {
+              // Transfer to Clubs
+              answer = 14;
+            }
+            else {
+              // 3NT
+              answer = 15;
+            }
+          }
+        }
+
+        else if (qNum == 15) { // 3H Opened by Partner
+          // Calculate QT based on Hearts by Partner
+          quickTricks = 0;
+          for  (let i = 0; i < 4; i++) {
+            if (i == 1) { // Hearts
+              quickTricks += topThree[i];
+            }
+            else { // Other suits
+              quickTricks = quickTricks + qt[i];
+            }
+          }
+          if (suitLength[1] >= 1 && quickTricks >= 3) {
+            answer = 18;
+          }
+          else {
+            answer = 0;
+          }
+        }
+
+        else if (qNum == 16) { // East opens 1C
+          answer = 0;
+          let overcalls = [];
+          let max3 = Math.max(suitLength[0], suitLength[1], suitLength[2]);
+          if (points >= 18) { // Strong Double
+            answer = 22;
+          }
+          else if (points >= 13 && suitLength[0] >= 4 && suitLength[1] >= 4 && suitLength[2] >= 4) { // Takeout Double
+            answer = 22;
+          }
+          else if (max3 > 4) { // Long suit
+            if (topThree[0] >= 2 && suitLength[0] >= 5) { // Overcall spades
+              overcalls.push(5 * (suitLength[0] - 4) - 1);
+            }
+            else if (topThree[0] == 1 && suitLength[0] >= 6) { // Overcall spades
+              overcalls.push(5 * (suitLength[0] - 5) - 1);
+            }
+            if (topThree[1] >= 2 && suitLength[1] >= 5) { // Overcall hearts
+              overcalls.push(5 * (suitLength[1] - 4) - 2);
+            }
+            else if (topThree[1] == 1 && suitLength[1] >= 6) { // Overcall hearts
+              overcalls.push(5 * (suitLength[1] - 5) - 2);
+            }
+            if (topThree[2] >= 2 && suitLength[2] >= 5) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 4) - 3);
+            }
+            else if (topThree[2] == 1 && suitLength[2] >= 6) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 5) - 3);
+            }
+            for (let i = 0; i < overcalls.length; i++) {
+              if (overcalls[i] > 19) {
+                if (overcalls[i] % 5 == 4) {
+                  overcalls[i] = 19;
+                }
+                if (overcalls[i] % 5 == 3) {
+                  overcalls[i] = 18;
+                }
+                if (overcalls[i] % 5 == 2) {
+                  overcalls[i] = 21;
+                }
+                if (overcalls[i] % 5 == 1) {
+                  overcalls[i] = 20;
+                }
+              }
+            }
+            if (overcalls.length > 0) {
+              let j = overcalls.indexOf(Math.max(...overcalls)); // Pick the highest overcall bid
+              answer = overcalls[j];
+            }
+          }
+          if (answer == 0 && balanced && hcp >= 15) {  // Check for club stopper before bidding NT
+            if (topOne[3] == 1 || (topTwo[3] ==1 && suitLength[3] >= 2) || (topThree[3] == 1 && suitLength[3] >= 3) || (suitLength[3] >= 4)) {
+              answer = 5;
+            }
+          }
+        }
+
+        else if (qNum == 17) { // East opens 1D
+          answer = 0;
+          let overcalls = [];
+          let max3 = Math.max(suitLength[0], suitLength[1], suitLength[3]);
+          if (points >= 18) { // Strong Double
+            answer = 22;
+          }
+          else if (points >= 13 && suitLength[0] >= 4 && suitLength[1] >= 4 && suitLength[3] >= 4) { // Takeout Double
+            answer = 22;
+          }
+          else if (max3 > 4) { // Long suit
+            if (topThree[0] >= 2 && suitLength[0] >= 5) { // Overcall spades
+              overcalls.push(5 * (suitLength[0] - 4) - 1);
+            }
+            else if (topThree[0] == 1 && suitLength[0] >= 6) { // Overcall spades
+              overcalls.push(5 * (suitLength[0] - 5) - 1);
+            }
+            if (topThree[1] >= 2 && suitLength[1] >= 5) { // Overcall hearts
+              overcalls.push(5 * (suitLength[1] - 4) - 2);
+            }
+            else if (topThree[1] == 1 && suitLength[1] >= 6) { // Overcall hearts
+              overcalls.push(5 * (suitLength[1] - 5) - 2);
+            }
+            if (topThree[3] >= 2 && suitLength[3] >= 6) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[3] - 4) - 4);
+            }
+            else if (topThree[3] == 1 && suitLength[3] >= 7) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[3] - 5) - 4);
+            }
+            for (let i = 0; i < overcalls.length; i++) {
+              if (overcalls[i] > 19) {
+                if (overcalls[i] % 5 == 4) {
+                  overcalls[i] = 19;
+                }
+                if (overcalls[i] % 5 == 3) {
+                  overcalls[i] = 18;
+                }
+                if (overcalls[i] % 5 == 2) {
+                  overcalls[i] = 21;
+                }
+                if (overcalls[i] % 5 == 1) {
+                  overcalls[i] = 20;
+                }
+              }
+            }
+            if (overcalls.length > 0) {
+              let j = overcalls.indexOf(Math.max(...overcalls)); // Pick the highest overcall bid
+              answer = overcalls[j];
+            }
+          }
+          if (answer == 0 && balanced && hcp >= 15) {  // Check for diamond stopper before bidding NT
+            if (topOne[2] == 1 || (topTwo[2] ==1 && suitLength[2] >= 2) || (topThree[2] == 1 && suitLength[2] >= 3) || (suitLength[2] >= 4)) {
+              answer = 5;
+            }
+          }
+        }
+
+        else if (qNum == 18) { // East opens 1H
+          answer = 0;
+          let overcalls = [];
+          let max3 = Math.max(suitLength[0], suitLength[2], suitLength[3]);
+          if (points >= 18) { // Strong Double
+            answer = 22;
+          }
+          else if (points >= 13 && suitLength[0] >= 4 && suitLength[2] >= 4 && suitLength[3] >= 4) { // Takeout Double
+            answer = 22;
+          }
+          else if (max3 > 4) { // Long suit
+            if (topThree[0] >= 2 && suitLength[0] >= 5) { // Overcall spades
+              overcalls.push(5 * (suitLength[0] - 4) - 1);
+            }
+            else if (topThree[0] == 1 && suitLength[0] >= 6) { // Overcall spades
+              overcalls.push(5 * (suitLength[0] - 5) - 1);
+            }
+            if (topThree[2] >= 2 && suitLength[2] >= 6) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 4) - 3);
+            }
+            else if (topThree[2] == 1 && suitLength[2] >= 7) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 5) - 3);
+            }
+            if (topThree[3] >= 2 && suitLength[3] >= 6) { // Overcall clubs
+              overcalls.push(5 * (suitLength[3] - 4) - 4);
+            }
+            else if (topThree[3] == 1 && suitLength[3] >= 7) { // Overcall clubs
+              overcalls.push(5 * (suitLength[3] - 5) - 4);
+            }
+            for (let i = 0; i < overcalls.length; i++) {
+              if (overcalls[i] > 19) {
+                if (overcalls[i] % 5 == 4) {
+                  overcalls[i] = 19;
+                }
+                if (overcalls[i] % 5 == 3) {
+                  overcalls[i] = 18;
+                }
+                if (overcalls[i] % 5 == 2) {
+                  overcalls[i] = 21;
+                }
+                if (overcalls[i] % 5 == 1) {
+                  overcalls[i] = 20;
+                }
+              }
+            }
+            if (overcalls.length > 0) {
+              let j = overcalls.indexOf(Math.max(...overcalls)); // Pick the highest overcall bid
+              answer = overcalls[j];
+            }
+          }
+          if (answer == 0 && balanced && hcp >= 15) {  // Check for heart stopper before bidding NT
+            if (topOne[1] == 1 || (topTwo[1] ==1 && suitLength[1] >= 2) || (topThree[1] == 1 && suitLength[1] >= 3) || (suitLength[1] >= 4)) {
+              answer = 5;
+            }
+          }
+        }
+
+        else if (qNum == 19) { // East opens 1S
+          answer = 0;
+          let overcalls = [];
+          let max3 = Math.max(suitLength[1], suitLength[2], suitLength[3]);
+          if (points >= 18) { // Strong Double
+            answer = 22;
+          }
+          else if (points >= 13 && suitLength[1] >= 4 && suitLength[2] >= 4 && suitLength[3] >= 4) { // Takeout Double
+            answer = 22;
+          }
+          else if (max3 > 4) { // Long suit
+            if (topThree[1] >= 2 && suitLength[1] >= 6) { // Overcall hearts
+              overcalls.push(5 * (suitLength[1] - 4) - 2);
+            }
+            else if (topThree[1] == 1 && suitLength[1] >= 7) { // Overcall hearts
+              overcalls.push(5 * (suitLength[1] - 5) - 2);
+            }
+            if (topThree[2] >= 2 && suitLength[2] >= 6) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 4) - 3);
+            }
+            else if (topThree[2] == 1 && suitLength[2] >= 7) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 5) - 3);
+            }
+            if (topThree[3] >= 2 && suitLength[3] >= 6) { // Overcall clubs
+              overcalls.push(5 * (suitLength[3] - 4) - 4);
+            }
+            else if (topThree[3] == 1 && suitLength[3] >= 7) { // Overcall clubs
+              overcalls.push(5 * (suitLength[3] - 5) - 4);
+            }
+            for (let i = 0; i < overcalls.length; i++) {
+              if (overcalls[i] > 19) {
+                if (overcalls[i] % 5 == 4) {
+                  overcalls[i] = 19;
+                }
+                if (overcalls[i] % 5 == 3) {
+                  overcalls[i] = 18;
+                }
+                if (overcalls[i] % 5 == 2) {
+                  overcalls[i] = 21;
+                }
+                if (overcalls[i] % 5 == 1) {
+                  overcalls[i] = 20;
+                }
+              }
+            }
+            if (overcalls.length > 0) {
+              let j = overcalls.indexOf(Math.max(...overcalls)); // Pick the highest overcall bid
+              answer = overcalls[j];
+            }
+          }
+          if (answer == 0 && balanced && hcp >= 15) {  // Check for heart stopper before bidding NT
+            if (topOne[0] == 1 || (topTwo[0] ==1 && suitLength[0] >= 2) || (topThree[0] == 1 && suitLength[0] >= 3) || (suitLength[0] >= 4)) {
+              answer = 5;
+            }
+          }
+        }
+
+        else if (qNum == 20) { // East opens 1NT
+          answer = 0;
+          let overcalls = [];
+          if (points >= 18) { // Strong Double
+            answer = 22;
+          }
+          else if (maxLength > 5) { // Long suit
+            if (topThree[0] >= 2 && suitLength[0] >= 6) { // Overcall Spades
+              overcalls.push(5 * (suitLength[0] - 4) - 1);
+            }
+            else if (topThree[0] == 1 && suitLength[0] >= 7) { // Overcall Spades
+              overcalls.push(5 * (suitLength[0] - 5) - 1);
+            }
+            if (topThree[1] >= 2 && suitLength[1] >= 6) { // Overcall hearts
+              overcalls.push(5 * (suitLength[1] - 4) - 2);
+            }
+            else if (topThree[1] == 1 && suitLength[1] >= 7) { // Overcall hearts
+              overcalls.push(5 * (suitLength[1] - 5) - 2);
+            }
+            if (topThree[2] >= 2 && suitLength[2] >= 6) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 4) - 3);
+            }
+            else if (topThree[2] == 1 && suitLength[2] >= 7) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 5) - 3);
+            }
+            if (topThree[3] >= 2 && suitLength[3] >= 6) { // Overcall clubs
+              overcalls.push(5 * (suitLength[3] - 4) - 4);
+            }
+            else if (topThree[3] == 1 && suitLength[3] >= 7) { // Overcall clubs
+              overcalls.push(5 * (suitLength[3] - 5) - 4);
+            }
+            for (let i = 0; i < overcalls.length; i++) {
+              if (overcalls[i] > 19) {
+                if (overcalls[i] % 5 == 4) {
+                  overcalls[i] = 19;
+                }
+                if (overcalls[i] % 5 == 3) {
+                  overcalls[i] = 18;
+                }
+                if (overcalls[i] % 5 == 2) {
+                  overcalls[i] = 21;
+                }
+                if (overcalls[i] % 5 == 1) {
+                  overcalls[i] = 20;
+                }
+              }
+            }
+            if (overcalls.length > 0) {
+              let j = overcalls.indexOf(Math.max(...overcalls)); // Pick the highest overcall bid
+              answer = overcalls[j];
+            }
+          }
+          else {
+            answer = 0;
+          }
+        }
+
+        else if (qNum == 21) { // East opens 2D
+          answer = 0;
+          // Calculate diamond stoppers
+          (topOne[2] == 1 || (topTwo[2] ==1 && suitLength[2] >= 2) || (topThree[2] == 1 && suitLength[2] >= 3) || (suitLength[2] >= 4))
+          let stoppers = 0
+          if (topOne[2] == 1) {
+            stoppers ++;
+          }
+          if ((topTwo[2] - topOne[2] == 1) && suitLength[2] >= 2) {
+            stoppers ++;
+          }
+          if ((topThree[2] - topTwo[2] == 1) && suitLength[2] >= 3) {
+            stoppers ++;
+          }
+          if (suitLength[2] >= 4) {
+            stoppers ++;
+          }
+          if (points >= 18) { // Strong Double
+            answer = 22;
+          }
+          else if (balanced && hcp >= 15 && stoppers >= 2) {
+            answer = 10;
+          }
+          else if (points >= 13) {
+            if (suitLength[0] >= 4 && suitLength[1] >= 4 && suitLength[3] >= 4) { // Takeout Double
+            answer = 22;
+            }
+            else if (suitLength[0] >= 5 && suitLength[0] >= suitLength[1]) {
+              answer = 9;
+            }
+            else if (suitLength[1] >= 5) {
+              answer = 8;
+            }
+            else if (suitLength[3] >= 5) {
+              answer = 11;
+            }
+          }
+        }
+
+        else if (qNum == 22) { // Three passes to you
+          answer = 0;
+          // NT bids
+          if (balanced & hcp >= 15){
+            if (hcp >= 15 && hcp <= 17){
+              answer = 5;
+            }
+            else if (hcp >= 20 && hcp <= 21){
+              answer = 10;
+            }
+            else if (hcp >= 25 && hcp <= 26){
+              answer = 15;
+            }
+          }
+          // 2C bid
+          if (answer == 0 && points >= 22){
+            answer = 6;
+          }
+          if (answer == 0 && points >= 13) {
+            if (maxLength > 4) {
+              answer = 4 - jSuit;
+            }
+            else if (suitLength[2] == 4) {
+              answer = 2;
+            }
+            else {
+              answer = 1;
+            }
+          }
+        }
+        else if (qNum == 23) { // 1H opening by West
+          answer = 0;
+          let overcalls = [];
+          let max3 = Math.max(suitLength[0], suitLength[2], suitLength[3]);
+          if (points >= 18) { // Strong Double
+            answer = 22;
+          }
+          else if (points >= 13 && suitLength[0] >= 4 && suitLength[2] >= 4 && suitLength[3] >= 4) { // Takeout Double
+            answer = 22;
+          }
+          else if (max3 > 4) { // Long suit
+            if (topThree[0] >= 2 && suitLength[0] >= 5) { // Overcall spades
+              overcalls.push(5 * (suitLength[0] - 4) - 1);
+            }
+            else if (topThree[0] == 1 && suitLength[0] >= 6) { // Overcall spades
+              overcalls.push(5 * (suitLength[0] - 5) - 1);
+            }
+            if (topThree[2] >= 2 && suitLength[2] >= 6) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 4) - 3);
+            }
+            else if (topThree[2] == 1 && suitLength[2] >= 7) { // Overcall diamonds
+              overcalls.push(5 * (suitLength[2] - 5) - 3);
+            }
+            if (topThree[3] >= 2 && suitLength[3] >= 6) { // Overcall clubs
+              overcalls.push(5 * (suitLength[3] - 4) - 4);
+            }
+            else if (topThree[3] == 1 && suitLength[3] >= 7) { // Overcall clubs
+              overcalls.push(5 * (suitLength[3] - 5) - 4);
+            }
+            for (let i = 0; i < overcalls.length; i++) {
+              if (overcalls[i] > 19) {
+                if (overcalls[i] % 5 == 4) {
+                  overcalls[i] = 19;
+                }
+                if (overcalls[i] % 5 == 3) {
+                  overcalls[i] = 18;
+                }
+                if (overcalls[i] % 5 == 2) {
+                  overcalls[i] = 21;
+                }
+                if (overcalls[i] % 5 == 1) {
+                  overcalls[i] = 20;
+                }
+              }
+            }
+            if (overcalls.length > 0) {
+              let j = overcalls.indexOf(Math.max(...overcalls)); // Pick the highest overcall bid
+              answer = overcalls[j];
+            }
+          }
+          if (answer == 0 && balanced && hcp >= 15) {  // Check for DOUBLE heart stopper before bidding NT
+            if (topTwo[1] == 2 || (topThree[1] == 2 && suitLength[1] >= 3) || (topThree[1] == 1 && suitLength[1] >= 4)) {
+              answer = 5;
+            }
+          }
+        }
+      }
+      // !Questions end
+
+      // Check the answer
+      function Answer(aNum){
+        scoreNum = questionNum % 8;
+        let j = 100 + scoreNum;
+        if (aNum == answer) {
+          document.getElementById("q" + j).style.fill = "green";
+          document.getElementById("history" + j).style.backgroundColor = "darkseagreen";
+          document.getElementById("open" + j).style.backgroundColor = "darkseagreen";
+          document.getElementById("history" + j).innerHTML = questions[questionNum] + "  " + answers[questionNum][answer];
+          if (aNum == 0) {
+            scoreValue ++;
+          }
+          else {
+            scoreValue = scoreValue + 1 + Math.floor(questionNum / 8);
+          }
+          document.getElementById("score").innerHTML = "Your Master Points: " + (scoreValue/1000).toFixed(3);
+          setCookie("score", scoreValue.toString(), 30);
+        }
+        else{
+          document.getElementById("q" + j).style.fill = "red";
+          document.getElementById("history" + j).style.backgroundColor = "lightpink";
+          document.getElementById("open" + j).style.backgroundColor = "lightpink";
+          document.getElementById("history" + j).innerHTML = questions[questionNum] + "  " + answers[questionNum][aNum] + " (" + answers[questionNum][answer] + ")";
+        }
+        document.getElementById("history" + j).style.display = "inline";
+        document.getElementById("open" + j).style.display = "inline";
+
+        let currentLevel = 1 + Math.floor(questionNum / 8);
+        questionNum ++;
+        if (questionNum % 8 == 0 && questionNum < questions.length) {
+          // Clear Question and Answer buttons
+          document.getElementById("bidPad").style.display = "none";
+          document.getElementById("question").innerHTML = "Level " + currentLevel + " Complete!";
+          document.getElementById("question").style.fontSize = "xx-large";
+          // Hide skip button
+          document.getElementById("skip").hidden = true;
+          for (i = 0; i < 26; i++){
+            j = 100 + i;
+            document.getElementById("a" + j).innerHTML = "";
+            document.getElementById("a" + j).hidden = true;
+          }
+          // Wait for next level button
+          document.getElementById("nextLevel").hidden = false;
+
+        }
+        else if (questionNum < questions.length) {
+          Question(questionNum);
+        }
+        else {
+          document.getElementById("bidPad").style.display = "none";
+          document.getElementById("question").innerHTML = "Level " + currentLevel + " Complete! <br><span style='font-size:x-large'>(more levels coming soon)</span>";
+          document.getElementById("question").style.fontSize = "xx-large";
+          for (i = 0; i < 26; i++){
+            j = 100 + i;
+            document.getElementById("a" + j).innerHTML = "";
+            document.getElementById("a" + j).hidden = true;
+          }
+          // Hide skip button
+          document.getElementById("skip").hidden = true;
+        }
+      }
+
+      // Start next level
+      function NextLevel() {
+        // Reveal skip button
+        let level = 1 + (Math.floor(questionNum / 8));
+        let topLevel = (level * 8 >= questions.length);
+        document.getElementById("skip").hidden = topLevel;
+        document.getElementById("level").innerHTML = "Level " + level;
+        if (level == 1) {
+          document.getElementById("level").style.backgroundColor = "lightpink";
+        }
+        else {
+          document.getElementById("level").style.backgroundColor = "orange";
+        }
+        // Remove complete font size
+        document.getElementById("question").style.fontSize = "medium";
+        // Hide next level button
+        document.getElementById("nextLevel").hidden = true;
+        // Clear Score Bar and History
+        let vidButtonID = "";
+        for (let i = 0; i < 8; i++) {
+          document.getElementById("q" + (100 + i)).style.fill = "lightsteelblue";
+          document.getElementById("history" + (100 + i)).style.display = "none";
+          document.getElementById("open" + (100 + i)).style.display = "none";
+          videoFlag[i] = false;
+          for (let j = 0; j < 4; j++) {
+            vidButtonID = "videoButton" + i + j;
+            document.getElementById(vidButtonID).style.display = "none";
+          }
+        }
+        Question(questionNum);
+
+      }
+
+      // Skip level
+      function Skip() {
+        questionNum = 8 * (1 + Math.floor(questionNum / 8));
+        NextLevel();
+      }
+
+      // Cookie functions
+      function setCookie(cname,cvalue,exdays) {
+        const d = new Date();
+        d.setTime(d.getTime() + (exdays*24*60*60*1000));
+        let expires = "expires=" + d.toUTCString();
+        document.cookie = cname + "=" + cvalue + ";" + expires + ";path=/";
+      }
+
+      function getCookie(cname) {
+        let name = cname + "=";
+        let decodedCookie = decodeURIComponent(document.cookie);
+        let ca = decodedCookie.split(';');
+        for(let i = 0; i < ca.length; i++) {
+          let c = ca[i];
+          while (c.charAt(0) == ' ') {
+            c = c.substring(1);
+          }
+          if (c.indexOf(name) == 0) {
+            return c.substring(name.length, c.length);
+          }
+        }
+        return "";
+      }
+
+      function checkCookie() {
+        let score = getCookie("score");
+        if (score != "") {
+          scoreValue = parseInt(score);
+          score = (scoreValue).toString();
+          setCookie("score", score, 30);
+        } else {
+          scoreValue = 0;
+          setCookie("score", "0", 30);
+        }
+      }
+
+      function Videos(vNum) {
+        let qNum = 8 * (Math.floor((questionNum - 1) / 8)) + vNum;
+        let vid = "";
+        let vidButtonID = "";
+        let vidURLID = "";
+        let vidURL = ""
+        for (i = 0; i < 4; i++) {
+          vid = video[qNum][i];
+          if (vid > 0) {
+            vidButtonID = "videoButton" + vNum + i;
+            vidURLID = "video" + vNum + i;
+            vidURL = urlVideo[video[qNum][i]];
+            let theURL = new URL(vidURL);
+            if (videoFlag[vNum]) {
+              document.getElementById(vidButtonID).style.display = "none";
+            }
+            else {
+              document.getElementById(vidURLID).href = theURL;
+              document.getElementById(vidButtonID).style.display = "inline";
+              document.getElementById(vidButtonID).innerHTML = "#" + vid + " &#x25B6;";
+            }
+          }
+        }
+        videoFlag[vNum] = !videoFlag[vNum];
+
+      }
+
+    </script>
+
+
+  </body>
+</html>
